@@ -1,306 +1,278 @@
-import React, { useEffect, useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import AccordionGallery, { AccordionGalleryItem } from '../components/reactbits/AccordionGallery';
-import SpotlightCard from '../components/reactbits/SpotlightCard';
-import { sportsService } from '../services/sportsService';
-import { IFixture, INewsArticle } from '../types/sports';
-import { useSports } from '../context/SportsContext';
-import { Trophy, Flame, ArrowRight, Sparkles, Globe2, Radio, Activity, ShieldCheck, Zap, Gauge, Calendar } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useSports } from '../context/useSports';
+import { SportType } from '../types/sports';
+import { Trophy, Flame, Gauge, Shield, Swords, ArrowUpRight } from 'lucide-react';
+
+interface SportPortalOption {
+  id: SportType;
+  name: string;
+  tagline: string;
+  leagues: string;
+  accentHex: string;
+  iconBg: string;
+  iconColor: string;
+  spanClass: string;
+  image: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const SPORT_OPTIONS: SportPortalOption[] = [
+  {
+    id: 'football',
+    name: 'Football',
+    tagline: 'Matchday scoreboards, live events, and top-flight league tables',
+    leagues: 'Premier League · La Liga · Champions League · Serie A · Bundesliga · MLS',
+    accentHex: '#10B981',
+    iconBg: 'bg-emerald-500/10 border-emerald-500/25',
+    iconColor: 'text-emerald-400',
+    spanClass: 'md:col-span-3 min-h-[230px]',
+    image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
+    icon: Trophy,
+  },
+  {
+    id: 'racing',
+    name: 'Racing',
+    tagline: 'OpenF1 live timing, IndyCar, NASCAR, MotoGP, Endurance & Rally',
+    leagues: 'Formula 1 · IndyCar · NASCAR · MotoGP · WorldSBK · WEC · IMSA · Rally',
+    accentHex: '#EF4444',
+    iconBg: 'bg-red-500/10 border-red-500/25',
+    iconColor: 'text-red-400',
+    spanClass: 'md:col-span-3 min-h-[230px]',
+    image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80',
+    icon: Gauge,
+  },
+  {
+    id: 'basketball',
+    name: 'Basketball',
+    tagline: 'NBA matchups, quarter linescores, and conference standings',
+    leagues: 'NBA · Eastern & Western Conferences',
+    accentHex: '#F97316',
+    iconBg: 'bg-orange-500/10 border-orange-500/25',
+    iconColor: 'text-orange-400',
+    spanClass: 'md:col-span-2 min-h-[210px]',
+    image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80',
+    icon: Flame,
+  },
+  {
+    id: 'cricket',
+    name: 'Cricket',
+    tagline: 'Live Tests, franchise T20 leagues, innings & WTC table',
+    leagues: 'Test Series · ILT20 · BBL · WTC',
+    accentHex: '#38BDF8',
+    iconBg: 'bg-sky-500/10 border-sky-500/25',
+    iconColor: 'text-sky-400',
+    spanClass: 'md:col-span-2 min-h-[210px]',
+    image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80',
+    icon: Shield,
+  },
+  {
+    id: 'combat',
+    name: 'Combat Sports',
+    tagline: 'UFC fight cards, bout statuses, and P4P divisional rankings',
+    leagues: 'UFC Main Card · Prelims · 24 Weight Lists',
+    accentHex: '#F43F5E',
+    iconBg: 'bg-rose-500/10 border-rose-500/25',
+    iconColor: 'text-rose-400',
+    spanClass: 'md:col-span-2 min-h-[210px]',
+    image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=80',
+    icon: Swords,
+  },
+];
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { setSelectedMatch, setSelectedNews } = useSports();
-  const [liveFixtures, setLiveFixtures] = useState<IFixture[]>([]);
-  const [featuredNews, setFeaturedNews] = useState<INewsArticle[]>([]);
+  const { slate, isSyncing, scout, setIsScoutOpen } = useSports();
 
+  // Optional 1-5 number key shortcuts on the entry selector
   useEffect(() => {
-    const load = async () => {
-      const live = await sportsService.getAllLiveFixtures();
-      const news = await sportsService.getNews();
-      setLiveFixtures(live);
-      setFeaturedNews(news.slice(0, 3));
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      const idx = Number(e.key) - 1;
+      if (idx >= 0 && idx < SPORT_OPTIONS.length) {
+        navigate(`/sport/${SPORT_OPTIONS[idx].id}`);
+      }
     };
-    load();
-  }, []);
-
-  const accordionItems: AccordionGalleryItem[] = [
-    {
-      id: 'football',
-      image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80',
-      label: 'Football Arena',
-      subtitle: 'Premier League • UEFA Champions League • La Liga',
-      badge: '45+ Leagues',
-      liveCount: 1,
-      accentColor: '#10B981',
-      link: '/sport/football'
-    },
-    {
-      id: 'basketball',
-      image: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=80',
-      label: 'Basketball Arena',
-      subtitle: 'NBA Franchises • EuroLeague • FIBA World Tour',
-      badge: '30 Franchises',
-      liveCount: 1,
-      accentColor: '#F97316',
-      link: '/sport/basketball'
-    },
-    {
-      id: 'formula1',
-      image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1200&q=80',
-      label: 'Formula 1 Paddock',
-      subtitle: 'FIA World Championship • 24 Global Grands Prix',
-      badge: '350+ km/h',
-      liveCount: 1,
-      accentColor: '#EF4444',
-      link: '/sport/formula1'
-    },
-    {
-      id: 'cricket',
-      image: 'https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1200&q=80',
-      label: 'Cricket Pavilion',
-      subtitle: 'TATA IPL • ICC T20 World Cup • The Ashes Series',
-      badge: 'T20 & Tests',
-      liveCount: 1,
-      accentColor: '#3B82F6',
-      link: '/sport/cricket'
-    },
-    {
-      id: 'combat',
-      image: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1200&q=80',
-      label: 'Combat Octagon & Ring',
-      subtitle: 'UFC PPV • ONE Championship • WBC Championship Belts',
-      badge: 'Undisputed',
-      liveCount: 1,
-      accentColor: '#E11D48',
-      link: '/sport/combat'
-    }
-  ];
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [navigate]);
 
   return (
-    <div className="space-y-16 pb-12 animate-fadeIn">
-      {/* Hero Header & Telemetry Mission */}
-      <div className="text-center space-y-5 max-w-4xl lg:max-w-5xl mx-auto pt-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-arena-900/90 border border-white/10 text-xs font-semibold text-slate-300 backdrop-blur-md shadow-lg shadow-black/40">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500" />
+    <div className="relative min-h-screen flex flex-col justify-between px-4 sm:px-6 lg:px-8 py-8 overflow-hidden animate-fadeIn">
+      {/* Architectural v0 Grid Backdrop */}
+      <div className="absolute inset-0 v0-grid-bg pointer-events-none" aria-hidden="true" />
+
+      {/* Minimal Top Brand Mark */}
+      <header className="relative z-10 max-w-5xl w-full mx-auto flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-md bg-white text-zinc-950 flex items-center justify-center font-display font-bold text-xs tracking-tight">
+            KG
+          </div>
+          <span className="font-display font-bold text-base tracking-tight text-white">
+            KnockoutGrid
           </span>
-          <span className="font-mono uppercase tracking-wider text-[11px] text-rose-300 font-bold">Real-time telemetry</span>
-          <span className="text-slate-500">•</span>
-          <span className="text-slate-300">5 Global Sports Broadcast Streams</span>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight font-display text-balance">
-          Broadcasting live match telemetry &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-400 to-amber-400">championship data</span>
-        </h1>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsScoutOpen(true)}
+            className="inline-flex items-center gap-2.5 px-2.5 py-1 rounded-full bg-arena-900 hover:bg-arena-850 border border-white/[0.08] hover:border-white/[0.18] text-[11px] font-mono text-arena-300 transition-colors"
+            title="Open telemetry dossier & rank progress"
+          >
+            <span className="text-amber-400 font-semibold">L{scout.tier.level}</span>
+            <span className="text-arena-400 hidden sm:inline">{scout.tier.title}</span>
+            <span className="w-8 h-1 rounded-full bg-arena-850 overflow-hidden hidden sm:block">
+              <span
+                className="block h-full bg-gradient-to-r from-amber-400 to-cyan-400 rounded-full transition-all duration-300"
+                style={{ width: `${Math.max(8, scout.progressPct)}%` }}
+              />
+            </span>
+            <span className="text-white tabular-nums">{scout.xp} XP</span>
+          </button>
 
-        <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-normal max-w-3xl mx-auto">
-          Explore interactive live box scores, standings tables, driver &amp; fighter analytics, and breaking coverage across top-tier international competitions.
-        </p>
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-arena-900 border border-white/[0.08] text-[11px] font-mono text-arena-400">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                slate.live.length > 0 ? 'bg-rose-500 animate-pulse' : 'bg-emerald-400'
+              }`}
+            />
+            <span>
+              {isSyncing && slate.all.length === 0
+                ? 'Syncing'
+                : slate.live.length > 0
+                ? `${slate.live.length} Live`
+                : '5 Arenas'}
+            </span>
+          </div>
+        </div>
+      </header>
 
-        {/* Telemetry Metric Pills Strip */}
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-arena-900/80 border border-white/[0.08] text-xs text-slate-300 font-medium">
-            <Radio className="w-3.5 h-3.5 text-rose-400" />
-            <span>Sub-Second Telemetry Sync</span>
-          </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-arena-900/80 border border-white/[0.08] text-xs text-slate-300 font-medium">
-            <Trophy className="w-3.5 h-3.5 text-amber-400" />
-            <span>Official League Tables</span>
-          </div>
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-arena-900/80 border border-white/[0.08] text-xs text-slate-300 font-medium">
-            <Gauge className="w-3.5 h-3.5 text-emerald-400" />
-            <span>F1 &amp; Combat Live Feeds</span>
-          </div>
+      {/* Focused Center Selection Gate */}
+      <div className="relative z-10 max-w-5xl w-full mx-auto my-auto py-10 sm:py-14 space-y-8">
+        <div className="text-center max-w-xl mx-auto space-y-2.5">
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-arena-400">
+            SYS // SELECT ARENA
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-bold font-display text-white tracking-tight leading-[1.08]">
+            Choose a sport to enter
+          </h1>
+          <p className="text-xs sm:text-sm text-arena-400 leading-relaxed font-mono">
+            Live scoreboards · telemetry · tables · lock match picks for XP
+          </p>
+        </div>
+
+        {/* Tactical Bento Grid of Sports */}
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-3.5">
+          {SPORT_OPTIONS.map((sport, index) => {
+            const Icon = sport.icon;
+            const liveCount = slate.liveCounts[sport.id] || 0;
+            const totalForSport = slate.all.filter((f) => f.sport === sport.id).length;
+            const visited = scout.arenasVisited.includes(sport.id);
+
+            return (
+              <Link
+                key={sport.id}
+                to={`/sport/${sport.id}`}
+                className={`hud-frame group relative rounded-2xl bg-arena-900 border border-white/[0.08] hover:border-white/[0.22] overflow-hidden p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${sport.spanClass}`}
+              >
+                {/* Soft Atmospheric Image Corner */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                  <img
+                    src={sport.image}
+                    alt=""
+                    loading="lazy"
+                    className="w-full h-full object-cover opacity-[0.14] group-hover:opacity-[0.22] group-hover:scale-[1.03] transition-all duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-arena-900 via-arena-900/85 to-arena-900/55" />
+                </div>
+
+                {/* Top Row: Icon + Status Pill */}
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={`w-9 h-9 rounded-lg border flex items-center justify-center ${sport.iconBg}`}
+                    >
+                      <Icon className={`w-4 h-4 ${sport.iconColor}`} />
+                    </div>
+                    <span className="hidden sm:inline-block text-[10px] font-mono text-arena-500 border border-white/[0.06] bg-white/[0.02] px-1.5 py-0.5 rounded tabular-nums">
+                      0{index + 1}
+                    </span>
+                    {visited && (
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-emerald-400/90"
+                        title="Arena scanned (+25 XP)"
+                      />
+                    )}
+                  </div>
+
+                  {liveCount > 0 ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
+                      {liveCount} Live
+                    </span>
+                  ) : totalForSport > 0 ? (
+                    <span className="px-2.5 py-1 rounded-full text-[11px] font-mono text-arena-400 bg-white/[0.04] border border-white/[0.07] tabular-nums">
+                      {totalForSport} Events
+                    </span>
+                  ) : null}
+                </div>
+
+                {/* Bottom Content: Title, Description, Action */}
+                <div className="relative z-10 mt-8 space-y-2">
+                  <div className="flex items-end justify-between gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <h2 className="text-xl sm:text-2xl font-bold font-display text-white tracking-tight">
+                        {sport.name}
+                      </h2>
+                      <p className="text-xs text-arena-400 line-clamp-2 leading-relaxed">
+                        {sport.tagline}
+                      </p>
+                    </div>
+
+                    <span className="w-8 h-8 rounded-full bg-white/[0.05] group-hover:bg-white text-arena-300 group-hover:text-zinc-950 border border-white/[0.08] flex items-center justify-center transition-colors flex-shrink-0">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+
+                  <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 text-[11px] font-mono text-arena-500">
+                    <span className="truncate">{sport.leagues}</span>
+                    <span
+                      className="w-2 h-2 rounded-full flex-shrink-0 opacity-75 group-hover:opacity-100 transition-opacity"
+                      style={{ backgroundColor: sport.accentHex }}
+                    />
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
 
-      {/* ReactBits 3D Interactive Accordion Gallery */}
-      <section className="relative px-1 sm:px-0 w-full">
-        <AccordionGallery
-          items={accordionItems}
-          defaultIndex={0}
-          height={520}
-          expandRatio={0.48}
-          gap={12}
-          radius={24}
-          trigger="hover"
-          tilt={8}
-          parallax={0.6}
-          className="shadow-2xl ring-1 ring-white/10 w-full"
-          onSelect={(item) => navigate(item.link || `/sport/${item.id}`)}
-        />
-      </section>
-
-      {/* Live Action Telemetry Feed */}
-      {liveFixtures.length > 0 && (
-        <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center border border-rose-500/30 shadow-inner">
-                <Flame className="w-4 h-4 fill-rose-500 animate-pulse" />
-              </div>
-              <div>
-                <h2 className="text-lg font-black text-white font-display tracking-tight">
-                  In-Play Match Telemetry
-                </h2>
-                <p className="text-xs text-slate-400">
-                  Live scores, telemetry deltas, and in-game match progression
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500 text-white shadow-lg shadow-rose-500/25">
-                <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-                {liveFixtures.length} MATCHES LIVE
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-5">
-            {liveFixtures.map((fixture) => (
-              <SpotlightCard
-                key={fixture.id}
-                spotlightColor="rgba(244, 63, 94, 0.18)"
-                className="p-5 flex flex-col justify-between cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all border-rose-500/25 bg-arena-900/90 shadow-xl"
-                onClick={() => setSelectedMatch(fixture)}
-              >
-                <div>
-                  {/* Tournament & Date / In-Play Badges */}
-                  <div className="flex items-center justify-between text-xs mb-3 gap-2">
-                    <span className="font-bold text-slate-300 uppercase tracking-wider text-[11px] truncate pr-1">
-                      {fixture.tournamentName}
-                    </span>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <div className="flex items-center gap-1 text-[11px] text-slate-400 font-mono tabular-nums bg-white/5 px-2 py-0.5 rounded-md border border-white/5">
-                        <Calendar className="w-3 h-3 text-rose-400" />
-                        <span>{fixture.date}</span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white animate-pulse">
-                        {fixture.liveStatusText || 'LIVE'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Opponents & Score Hub */}
-                  <div className="flex items-center justify-between my-4 gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <img
-                        src={fixture.homeTeam.logo}
-                        alt={fixture.homeTeam.name}
-                        className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/10 flex-shrink-0"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-white leading-tight truncate">
-                          {fixture.homeTeam.name}
-                        </p>
-                        <span className="text-[10px] text-slate-400 font-mono">{fixture.homeTeam.code}</span>
-                      </div>
-                    </div>
-
-                    <div className="text-lg font-black font-mono text-white px-3 py-1 bg-arena-950/90 rounded-xl border border-white/10 tabular-nums shadow-inner flex-shrink-0">
-                      {fixture.score.home !== undefined
-                        ? `${fixture.score.home} - ${fixture.score.away}`
-                        : fixture.score.f1Details
-                        ? `L${fixture.score.f1Details.lap}`
-                        : 'VS'}
-                    </div>
-
-                    <div className="flex items-center gap-2.5 text-right min-w-0 flex-1 justify-end">
-                      <div className="min-w-0">
-                        <p className="text-xs font-bold text-white leading-tight truncate">
-                          {fixture.awayTeam.name}
-                        </p>
-                        <span className="text-[10px] text-slate-400 font-mono">{fixture.awayTeam.code}</span>
-                      </div>
-                      <img
-                        src={fixture.awayTeam.logo}
-                        alt={fixture.awayTeam.name}
-                        className="w-10 h-10 rounded-xl object-cover ring-1 ring-white/10 flex-shrink-0"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400">
-                  <span className="truncate pr-2">{fixture.venue}</span>
-                  <span className="font-bold text-rose-400 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform flex-shrink-0">
-                    Match Room <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Featured Breaking News Grid */}
-      {featuredNews.length > 0 && (
-        <section className="space-y-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center border border-amber-500/30 shadow-inner">
-                <Globe2 className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-lg font-black text-white font-display tracking-tight">
-                  Paddock &amp; Pitch Dispatches
-                </h2>
-                <p className="text-xs text-slate-400">
-                  Breaking sports analysis, tactical reviews and tournament dispatches
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
-            {featuredNews.map((article) => (
-              <SpotlightCard
-                key={article.id}
-                spotlightColor="rgba(255, 255, 255, 0.14)"
-                className="flex flex-col justify-between overflow-hidden cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all bg-arena-900/80 shadow-xl"
-                onClick={() => setSelectedNews(article)}
-              >
-                <div>
-                  <div className="relative aspect-video w-full overflow-hidden rounded-xl mb-4 bg-arena-950">
-                    <img
-                      src={article.imageUrl}
-                      alt={article.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-arena-950 via-transparent to-transparent opacity-80" />
-                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-arena-950/90 text-white border border-white/15 backdrop-blur-md shadow-md">
-                      {article.sport}
-                    </span>
-                  </div>
-
-                  <h3 className="text-sm sm:text-base font-extrabold text-white font-display leading-snug line-clamp-2 mb-2 hover:text-rose-400 transition-colors">
-                    {article.title}
-                  </h3>
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
-                    {article.summary}
-                  </p>
-                </div>
-
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400 mt-4">
-                  <div className="flex items-center gap-2 truncate">
-                    <img
-                      src={article.authorAvatar}
-                      alt={article.author}
-                      className="w-5 h-5 rounded-full object-cover ring-1 ring-white/10"
-                    />
-                    <span className="truncate font-medium text-slate-300">{article.author}</span>
-                  </div>
-                  <span className="font-bold text-white flex items-center gap-1 hover:text-rose-400 transition-colors flex-shrink-0">
-                    Read <ArrowRight className="w-3 h-3" />
-                  </span>
-                </div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Minimal Hint Footer */}
+      <div className="relative z-10 max-w-5xl w-full mx-auto flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-arena-500">
+        <span>
+          Press{' '}
+          <kbd className="px-1.5 py-0.5 rounded bg-arena-900 border border-white/[0.08] text-arena-300">
+            1
+          </kbd>
+          –
+          <kbd className="px-1.5 py-0.5 rounded bg-arena-900 border border-white/[0.08] text-arena-300">
+            5
+          </kbd>{' '}
+          to enter
+        </span>
+        <span className="text-arena-700">·</span>
+        <button
+          type="button"
+          onClick={() => setIsScoutOpen(true)}
+          className="hover:text-white transition-colors tabular-nums"
+        >
+          Arenas scanned: {scout.arenasVisited.length}/5
+        </button>
+      </div>
     </div>
   );
 };

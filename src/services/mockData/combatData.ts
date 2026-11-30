@@ -1,4 +1,4 @@
-import { ITournament, IFixture, IStanding, ITeam, IPlayer, INewsArticle } from '../../types/sports';
+import { ITournament, IFixture, IStanding, IPlayer, INewsArticle } from '../../types/sports';
 
 export const COMBAT_TOURNAMENTS: ITournament[] = [
   {

@@ -8,4 +8,13 @@ export default defineConfig({
     tailwindcss(),
     react()
   ],
+  server: {
+    proxy: {
+      '/openf1-proxy': {
+        target: 'https://api.openf1.org',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/openf1-proxy/, ''),
+      },
+    },
+  },
 })

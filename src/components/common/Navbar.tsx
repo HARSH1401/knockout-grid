@@ -1,150 +1,214 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useSports } from '../../context/SportsContext';
-import { Search, Key, Swords, Trophy, Flame, Gauge, Shield, Menu, X, Radio } from 'lucide-react';
+import { useSports } from '../../context/useSports';
+import { SportType } from '../../types/sports';
+import { Search, SlidersHorizontal, Trophy, Flame, Gauge, Shield, Swords, Menu, X, RefreshCw, LayoutGrid } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const location = useLocation();
-  const { setIsSearchOpen, setIsSettingsOpen, apiStatus } = useSports();
+  const { setIsSearchOpen, setIsSettingsOpen, setIsScoutOpen, scout, apiStatus, slate, isSyncing, refreshNow } = useSports();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const sportsNav = [
-    { id: 'football', name: 'Football', path: '/sport/football', icon: Trophy, activeColor: 'text-emerald-400', activeBg: 'bg-emerald-500/10 border-emerald-500/30' },
-    { id: 'basketball', name: 'Basketball', path: '/sport/basketball', icon: Flame, activeColor: 'text-orange-400', activeBg: 'bg-orange-500/10 border-orange-500/30' },
-    { id: 'formula1', name: 'Formula 1', path: '/sport/formula1', icon: Gauge, activeColor: 'text-red-400', activeBg: 'bg-red-500/10 border-red-500/30' },
-    { id: 'cricket', name: 'Cricket', path: '/sport/cricket', icon: Shield, activeColor: 'text-blue-400', activeBg: 'bg-blue-500/10 border-blue-500/30' },
-    { id: 'combat', name: 'Combat Sports', path: '/sport/combat', icon: Swords, activeColor: 'text-rose-400', activeBg: 'bg-rose-500/10 border-rose-500/30' },
+  const sportsNav: {
+    id: SportType;
+    name: string;
+    path: string;
+    icon: React.ComponentType<{ className?: string }>;
+    dotColor: string;
+    activeClass: string;
+  }[] = [
+    { id: 'football', name: 'Football', path: '/sport/football', icon: Trophy, dotColor: 'bg-emerald-400', activeClass: 'bg-white/[0.08] text-white border-white/[0.14]' },
+    { id: 'basketball', name: 'Basketball', path: '/sport/basketball', icon: Flame, dotColor: 'bg-orange-400', activeClass: 'bg-white/[0.08] text-white border-white/[0.14]' },
+    { id: 'racing', name: 'Racing', path: '/sport/racing', icon: Gauge, dotColor: 'bg-red-400', activeClass: 'bg-white/[0.08] text-white border-white/[0.14]' },
+    { id: 'cricket', name: 'Cricket', path: '/sport/cricket', icon: Shield, dotColor: 'bg-sky-400', activeClass: 'bg-white/[0.08] text-white border-white/[0.14]' },
+    { id: 'combat', name: 'Combat', path: '/sport/combat', icon: Swords, dotColor: 'bg-rose-400', activeClass: 'bg-white/[0.08] text-white border-white/[0.14]' },
   ];
 
-  return (
-    <header className="sticky top-0 z-50 w-full bg-arena-950/80 backdrop-blur-2xl border-b border-white/[0.08] transition-colors duration-200">
-      <div className="max-w-[1760px] 2xl:max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 h-16 flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-2xl p-1">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 via-rose-600 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/25 group-hover:scale-105 group-active:scale-95 transition-all duration-300 ring-1 ring-white/20">
-            <Swords className="w-5 h-5 text-white stroke-[2.2]" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg tracking-tight font-display text-white">
-                KNOCKOUT<span className="text-rose-500">GRID</span>
-              </span>
-              <span className="px-1.5 py-0.5 rounded-md text-[9px] font-mono font-extrabold tracking-wider bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                ARENA
-              </span>
-            </div>
-            <p className="text-[10px] font-medium text-slate-400 tracking-wider uppercase -mt-0.5">
-              Live Sports Telemetry
-            </p>
-          </div>
-        </Link>
+  const feedLabel =
+    apiStatus.dataSource === 'demo'
+      ? 'Demo'
+      : apiStatus.dataSource === 'fallback'
+      ? 'Cached'
+      : 'Live';
 
-        {/* Desktop Sports Navigation */}
-        <nav className="hidden lg:flex items-center gap-1.5 bg-arena-900/80 p-1.5 rounded-full border border-white/[0.08] shadow-inner backdrop-blur-md">
+  return (
+    <header className="sticky top-0 z-40 w-full bg-arena-950/90 backdrop-blur-xl border-b border-white/[0.08]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        {/* Left: Brand + Entry Gate Return */}
+        <div className="flex items-center gap-3 min-w-0">
+          <Link
+            to="/"
+            className="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md py-1"
+            title="Back to sport selector"
+          >
+            <div className="w-7 h-7 rounded-md bg-white text-zinc-950 flex items-center justify-center font-display font-bold text-xs tracking-tight group-hover:bg-zinc-200 transition-colors">
+              KG
+            </div>
+            <span className="font-display font-bold text-sm sm:text-base tracking-tight text-white hidden sm:inline">
+              KnockoutGrid
+            </span>
+          </Link>
+
+          <span className="text-zinc-700 hidden sm:inline font-light">/</span>
+
+          <Link
+            to="/"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-medium text-arena-400 hover:text-white hover:bg-white/[0.05] transition-colors"
+            title="View all 5 sport arenas"
+          >
+            <LayoutGrid className="w-3 h-3" />
+            <span>Arenas</span>
+          </Link>
+        </div>
+
+        {/* Center: Internal Sport Switcher */}
+        <nav
+          aria-label="Switch sport arena"
+          className="hidden lg:flex items-center gap-1 bg-arena-900 p-1 rounded-lg border border-white/[0.08]"
+        >
           {sportsNav.map((s) => {
             const Icon = s.icon;
             const isActive = location.pathname === s.path;
+            const liveCount = slate.liveCounts[s.id] || 0;
 
             return (
               <Link
                 key={s.id}
                 to={s.path}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 active:scale-95 ${
+                className={`flex items-center gap-2 px-3 py-1 rounded-md text-xs font-medium transition-colors border ${
                   isActive
-                    ? `${s.activeBg} ${s.activeColor} shadow-sm border font-bold`
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-white/[0.06] border border-transparent'
+                    ? s.activeClass
+                    : 'text-arena-400 hover:text-zinc-100 hover:bg-white/[0.04] border-transparent'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? s.activeColor : 'text-slate-400'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${isActive ? s.dotColor : 'bg-zinc-600'}`} />
+                <Icon className="w-3.5 h-3.5 opacity-80" />
                 <span>{s.name}</span>
-                {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+                {liveCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 tabular-nums">
+                    {liveCount}
+                  </span>
                 )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Action Controls (Search, API status, Mobile toggle) */}
-        <div className="flex items-center gap-2.5">
-          {/* Quick Search Trigger */}
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
           <button
-            onClick={() => setIsSearchOpen(true)}
-            className="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-arena-900/90 hover:bg-arena-850 border border-white/10 hover:border-white/20 text-slate-300 text-xs transition-all active:scale-95 group shadow-sm"
-            title="Search teams, athletes, fixtures (⌘K / Ctrl+K)"
+            type="button"
+            onClick={() => setIsScoutOpen(true)}
+            className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1.5 rounded-lg bg-arena-900 hover:bg-arena-850 border border-white/[0.08] hover:border-white/[0.16] text-[11px] font-mono transition-colors"
+            title={`Scout Rank: ${scout.tier.title} (${scout.xp} XP)`}
           >
-            <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-rose-400 transition-colors" />
-            <span className="hidden sm:inline text-slate-300 font-medium">Search arena</span>
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-arena-950/80 text-slate-400 rounded-md border border-white/10 shadow-inner">
+            <span className="text-amber-400 font-semibold">L{scout.tier.level}</span>
+            <span className="w-7 h-1 rounded-full bg-arena-850 overflow-hidden hidden md:block">
+              <span
+                className="block h-full bg-gradient-to-r from-amber-400 to-cyan-400 rounded-full"
+                style={{ width: `${Math.max(8, scout.progressPct)}%` }}
+              />
+            </span>
+            <span className="text-arena-200 tabular-nums">{scout.xp} XP</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setIsSearchOpen(true)}
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-arena-900 hover:bg-arena-850 border border-white/[0.08] hover:border-white/[0.15] text-arena-400 hover:text-white text-xs transition-colors"
+            title="Search matches, teams, athletes (⌘K / Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd className="hidden md:inline-flex items-center px-1.5 py-0.2 text-[10px] font-mono bg-arena-950 text-arena-400 rounded border border-white/[0.08]">
               ⌘K
             </kbd>
           </button>
 
-          {/* API Key / Live Mode Status Indicator */}
           <button
-            onClick={() => setIsSettingsOpen(true)}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all active:scale-95 shadow-sm ${
-              apiStatus.isConfigured
-                ? 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
-                : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/30'
-            }`}
-            title="Configure API-Sports telemetry keys or toggle live feed"
+            type="button"
+            onClick={refreshNow}
+            disabled={isSyncing}
+            className="p-1.5 rounded-lg bg-arena-900 hover:bg-arena-850 border border-white/[0.08] hover:border-white/[0.15] text-arena-400 hover:text-white disabled:opacity-60 transition-colors"
+            title={apiStatus.lastSyncedAt ? `Synced at ${apiStatus.lastSyncedAt}. Refresh` : 'Refresh live feeds'}
+            aria-label="Refresh live data"
           >
-            <span className="relative flex h-2 w-2">
-              <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                apiStatus.isConfigured ? 'bg-emerald-400' : 'bg-amber-400'
-              }`} />
-              <span className={`relative inline-flex rounded-full h-2 w-2 ${
-                apiStatus.isConfigured ? 'bg-emerald-500' : 'bg-amber-500'
-              }`} />
-            </span>
-            <Key className="w-3.5 h-3.5" />
-            <span className="hidden md:inline">
-              {apiStatus.isConfigured ? 'Live API' : 'Demo Feed'}
-            </span>
+            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-white' : ''}`} />
           </button>
 
-          {/* Mobile Menu Toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-arena-900 border border-white/10 text-slate-300 hover:text-white active:scale-95 transition-all"
-            aria-label="Toggle navigation menu"
+            type="button"
+            onClick={() => setIsSettingsOpen(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-arena-900 hover:bg-arena-850 border border-white/[0.08] hover:border-white/[0.15] text-xs font-medium text-arena-300 transition-colors"
+            title="Feed diagnostics & settings"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                apiStatus.dataSource === 'demo'
+                  ? 'bg-amber-400'
+                  : apiStatus.dataSource === 'fallback'
+                  ? 'bg-zinc-400'
+                  : 'bg-emerald-400'
+              }`}
+            />
+            <SlidersHorizontal className="w-3.5 h-3.5 sm:hidden" />
+            <span className="hidden sm:inline font-mono text-[11px]">{feedLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-1.5 rounded-lg bg-arena-900 border border-white/[0.08] text-arena-300 hover:text-white transition-colors"
+            aria-label="Switch sport menu"
+          >
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Sport Switcher Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-arena-950/95 backdrop-blur-2xl border-b border-white/10 px-4 py-4 space-y-2 animate-fadeIn shadow-2xl">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 px-2 pb-1">
-            Sports Channels
+        <div className="lg:hidden bg-arena-900 border-b border-white/[0.08] px-4 py-3 space-y-1 animate-fadeIn">
+          <div className="text-[10px] font-mono uppercase tracking-wider text-arena-500 px-2 pb-1">
+            Switch Sport
           </div>
           {sportsNav.map((s) => {
             const Icon = s.icon;
             const isActive = location.pathname === s.path;
+            const liveCount = slate.liveCounts[s.id] || 0;
+
             return (
               <Link
                 key={s.id}
                 to={s.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
+                className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium border transition-colors ${
                   isActive
-                    ? `${s.activeBg} ${s.activeColor} border font-bold`
-                    : 'text-slate-300 hover:bg-arena-900 hover:text-white'
+                    ? s.activeClass
+                    : 'text-arena-300 hover:bg-white/[0.04] hover:text-white border-transparent'
                 }`}
               >
-                <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4" />
+                <div className="flex items-center gap-2.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${isActive ? s.dotColor : 'bg-zinc-600'}`} />
+                  <Icon className="w-3.5 h-3.5" />
                   <span>{s.name}</span>
                 </div>
-                {isActive && (
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-white/10">Active</span>
+                {liveCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25">
+                    {liveCount} Live
+                  </span>
                 )}
               </Link>
             );
           })}
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-arena-400 hover:text-white border-t border-white/[0.06] mt-2 pt-2.5"
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+            <span>Back to Sport Selector</span>
+          </Link>
         </div>
       )}
     </header>

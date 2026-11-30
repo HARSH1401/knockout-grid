@@ -21,7 +21,7 @@ export const F1_CONSTRUCTOR_COLORS: Record<string, string> = {
 export const F1_TOURNAMENTS: ITournament[] = [
   {
     id: 'f1-2026',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'FIA Formula One World Championship',
     shortName: 'F1 Season',
     logo: 'https://media.formula1.com/d_default_fallback_image.png',
@@ -37,7 +37,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
   },
   {
     id: 'f1-monza',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Formula 1 Pirelli Gran Premio d\'Italia 2026',
     shortName: 'Italian GP (Monza)',
     logo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -53,7 +53,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
   },
   {
     id: 'f1-monaco',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Formula 1 Grand Prix de Monaco 2026',
     shortName: 'Monaco GP',
     logo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -69,7 +69,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
   },
   {
     id: 'f1-silverstone',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Formula 1 Qatar Airways British Grand Prix 2026',
     shortName: 'British GP',
     logo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -85,7 +85,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
   },
   {
     id: 'f1-spa',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Formula 1 Rolex Belgian Grand Prix 2026',
     shortName: 'Belgian GP (Spa)',
     logo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -101,7 +101,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
   },
   {
     id: 'f1-vegas',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Formula 1 Heineken Silver Las Vegas Grand Prix 2026',
     shortName: 'Las Vegas GP',
     logo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -120,7 +120,7 @@ export const F1_TOURNAMENTS: ITournament[] = [
 export const F1_FIXTURES: IFixture[] = [
   {
     id: 'f1-gp-monza',
-    sport: 'formula1',
+    sport: 'racing',
     tournamentId: 'f1-2026',
     tournamentName: 'FORMULA 1 GRAN PREMIO D\'ITALIA',
     tournamentLogo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -163,7 +163,7 @@ export const F1_FIXTURES: IFixture[] = [
   },
   {
     id: 'f1-gp-singapore',
-    sport: 'formula1',
+    sport: 'racing',
     tournamentId: 'f1-2026',
     tournamentName: 'FORMULA 1 SINGAPORE AIRLINES SINGAPORE GP',
     tournamentLogo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -190,7 +190,7 @@ export const F1_FIXTURES: IFixture[] = [
   },
   {
     id: 'f1-gp-cota',
-    sport: 'formula1',
+    sport: 'racing',
     tournamentId: 'f1-2026',
     tournamentName: 'FORMULA 1 PIRELLI UNITED STATES GRAND PRIX',
     tournamentLogo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -216,7 +216,7 @@ export const F1_FIXTURES: IFixture[] = [
   },
   {
     id: 'f1-gp-vegas',
-    sport: 'formula1',
+    sport: 'racing',
     tournamentId: 'f1-2026',
     tournamentName: 'FORMULA 1 HEINEKEN SILVER LAS VEGAS GP',
     tournamentLogo: 'https://a.espncdn.com/combiner/i?img=/i/teamlogos/leagues/500/f1.png',
@@ -258,16 +258,16 @@ export const F1_LIVE_TIMING_TOWER = [
 
 // World Drivers' Championship (WDC) Standings - Official 2026 FIA Standings
 export const F1_STANDINGS: IStanding[] = [
-  { rank: 1, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'mercedes', teamName: 'Andrea Kimi Antonelli', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 6, lost: 6, points: 242, driverCode: 'ANT', driverNumber: 12, constructorName: 'Mercedes', podiums: 8, wins: 6, form: ['W', 'W', 'W', 'W', 'W'] },
-  { rank: 2, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'mercedes', teamName: 'George Russell', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 2, lost: 10, points: 183, driverCode: 'RUS', driverNumber: 63, constructorName: 'Mercedes', podiums: 6, wins: 2, form: ['W', 'W', 'D', 'L', 'W'] },
-  { rank: 3, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'ferrari', teamName: 'Lewis Hamilton', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 183, driverCode: 'HAM', driverNumber: 44, constructorName: 'Ferrari', podiums: 6, wins: 1, form: ['D', 'W', 'W', 'W', 'D'] },
-  { rank: 4, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'mclaren', teamName: 'Lando Norris', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 159, driverCode: 'NOR', driverNumber: 4, constructorName: 'McLaren', podiums: 5, wins: 1, form: ['W', 'D', 'W', 'L', 'D'] },
-  { rank: 5, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'ferrari', teamName: 'Charles Leclerc', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 155, driverCode: 'LEC', driverNumber: 16, constructorName: 'Ferrari', podiums: 5, wins: 1, form: ['W', 'L', 'W', 'D', 'W'] },
-  { rank: 6, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'redbull', teamName: 'Max Verstappen', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 112, driverCode: 'VER', driverNumber: 3, constructorName: 'Red Bull Racing', podiums: 4, wins: 0, form: ['D', 'D', 'W', 'D', 'L'] },
-  { rank: 7, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'mclaren', teamName: 'Oscar Piastri', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 104, driverCode: 'PIA', driverNumber: 81, constructorName: 'McLaren', podiums: 3, wins: 0, form: ['D', 'D', 'L', 'W', 'D'] },
-  { rank: 8, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'redbull', teamName: 'Isack Hadjar', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 68, driverCode: 'HAD', driverNumber: 6, constructorName: 'Red Bull Racing', podiums: 2, wins: 0, form: ['L', 'D', 'W', 'L', 'D'] },
-  { rank: 9, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'rb', teamName: 'Liam Lawson', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 49, driverCode: 'LAW', driverNumber: 30, constructorName: 'RB F1 Team', podiums: 1, wins: 0, form: ['L', 'L', 'D', 'W', 'L'] },
-  { rank: 10, sport: 'formula1', tournamentId: 'f1-2026', teamId: 'alpine', teamName: 'Pierre Gasly', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 44, driverCode: 'GAS', driverNumber: 10, constructorName: 'Alpine', podiums: 1, wins: 0, form: ['L', 'D', 'L', 'L', 'W'] }
+  { rank: 1, sport: 'racing', tournamentId: 'f1-2026', teamId: 'mercedes', teamName: 'Andrea Kimi Antonelli', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 6, lost: 6, points: 242, driverCode: 'ANT', driverNumber: 12, constructorName: 'Mercedes', podiums: 8, wins: 6, form: ['W', 'W', 'W', 'W', 'W'] },
+  { rank: 2, sport: 'racing', tournamentId: 'f1-2026', teamId: 'mercedes', teamName: 'George Russell', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 2, lost: 10, points: 183, driverCode: 'RUS', driverNumber: 63, constructorName: 'Mercedes', podiums: 6, wins: 2, form: ['W', 'W', 'D', 'L', 'W'] },
+  { rank: 3, sport: 'racing', tournamentId: 'f1-2026', teamId: 'ferrari', teamName: 'Lewis Hamilton', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 183, driverCode: 'HAM', driverNumber: 44, constructorName: 'Ferrari', podiums: 6, wins: 1, form: ['D', 'W', 'W', 'W', 'D'] },
+  { rank: 4, sport: 'racing', tournamentId: 'f1-2026', teamId: 'mclaren', teamName: 'Lando Norris', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 159, driverCode: 'NOR', driverNumber: 4, constructorName: 'McLaren', podiums: 5, wins: 1, form: ['W', 'D', 'W', 'L', 'D'] },
+  { rank: 5, sport: 'racing', tournamentId: 'f1-2026', teamId: 'ferrari', teamName: 'Charles Leclerc', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 1, lost: 11, points: 155, driverCode: 'LEC', driverNumber: 16, constructorName: 'Ferrari', podiums: 5, wins: 1, form: ['W', 'L', 'W', 'D', 'W'] },
+  { rank: 6, sport: 'racing', tournamentId: 'f1-2026', teamId: 'redbull', teamName: 'Max Verstappen', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 112, driverCode: 'VER', driverNumber: 3, constructorName: 'Red Bull Racing', podiums: 4, wins: 0, form: ['D', 'D', 'W', 'D', 'L'] },
+  { rank: 7, sport: 'racing', tournamentId: 'f1-2026', teamId: 'mclaren', teamName: 'Oscar Piastri', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 104, driverCode: 'PIA', driverNumber: 81, constructorName: 'McLaren', podiums: 3, wins: 0, form: ['D', 'D', 'L', 'W', 'D'] },
+  { rank: 8, sport: 'racing', tournamentId: 'f1-2026', teamId: 'redbull', teamName: 'Isack Hadjar', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 68, driverCode: 'HAD', driverNumber: 6, constructorName: 'Red Bull Racing', podiums: 2, wins: 0, form: ['L', 'D', 'W', 'L', 'D'] },
+  { rank: 9, sport: 'racing', tournamentId: 'f1-2026', teamId: 'rb', teamName: 'Liam Lawson', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 49, driverCode: 'LAW', driverNumber: 30, constructorName: 'RB F1 Team', podiums: 1, wins: 0, form: ['L', 'L', 'D', 'W', 'L'] },
+  { rank: 10, sport: 'racing', tournamentId: 'f1-2026', teamId: 'alpine', teamName: 'Pierre Gasly', teamLogo: 'https://media.formula1.com/d_driver_fallback_image.png', played: 12, won: 0, lost: 12, points: 44, driverCode: 'GAS', driverNumber: 10, constructorName: 'Alpine', podiums: 1, wins: 0, form: ['L', 'D', 'L', 'L', 'W'] }
 ];
 
 // World Constructors' Championship (WCC) Standings - Official 2026 FIA Factory Standings
@@ -288,7 +288,7 @@ export const F1_CONSTRUCTOR_STANDINGS = [
 export const F1_PLAYERS: IPlayer[] = [
   {
     id: 'f1-p-norris',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'mclaren',
     teamName: 'McLaren Formula 1 Team',
     name: 'Lando Norris',
@@ -320,7 +320,7 @@ export const F1_PLAYERS: IPlayer[] = [
   },
   {
     id: 'f1-p-verstappen',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'redbull',
     teamName: 'Oracle Red Bull Racing',
     name: 'Max Verstappen',
@@ -352,7 +352,7 @@ export const F1_PLAYERS: IPlayer[] = [
   },
   {
     id: 'f1-p-leclerc',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'ferrari',
     teamName: 'Scuderia Ferrari HP',
     name: 'Charles Leclerc',
@@ -383,7 +383,7 @@ export const F1_PLAYERS: IPlayer[] = [
   },
   {
     id: 'f1-p-piastri',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'mclaren',
     teamName: 'McLaren Formula 1 Team',
     name: 'Oscar Piastri',
@@ -412,7 +412,7 @@ export const F1_PLAYERS: IPlayer[] = [
   },
   {
     id: 'f1-p-hamilton',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'ferrari',
     teamName: 'Scuderia Ferrari HP',
     name: 'Lewis Hamilton',
@@ -443,7 +443,7 @@ export const F1_PLAYERS: IPlayer[] = [
   },
   {
     id: 'f1-p-russell',
-    sport: 'formula1',
+    sport: 'racing',
     teamId: 'mercedes',
     teamName: 'Mercedes-AMG PETRONAS F1 Team',
     name: 'George Russell',
@@ -475,7 +475,7 @@ export const F1_PLAYERS: IPlayer[] = [
 export const F1_TEAMS: ITeam[] = [
   {
     id: 'mclaren',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'McLaren Formula 1 Team',
     shortName: 'McLaren',
     logo: 'https://media.api-sports.io/formula-1/teams/2.png',
@@ -490,7 +490,7 @@ export const F1_TEAMS: ITeam[] = [
   },
   {
     id: 'ferrari',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Scuderia Ferrari HP',
     shortName: 'Ferrari',
     logo: 'https://media.api-sports.io/formula-1/teams/3.png',
@@ -505,7 +505,7 @@ export const F1_TEAMS: ITeam[] = [
   },
   {
     id: 'redbull',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Oracle Red Bull Racing',
     shortName: 'Red Bull Racing',
     logo: 'https://media.api-sports.io/formula-1/teams/1.png',
@@ -520,7 +520,7 @@ export const F1_TEAMS: ITeam[] = [
   },
   {
     id: 'mercedes',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Mercedes-AMG PETRONAS Formula One Team',
     shortName: 'Mercedes-AMG',
     logo: 'https://media.api-sports.io/formula-1/teams/5.png',
@@ -535,7 +535,7 @@ export const F1_TEAMS: ITeam[] = [
   },
   {
     id: 'williams',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Williams Racing',
     shortName: 'Williams',
     logo: 'https://media.api-sports.io/formula-1/teams/12.png',
@@ -550,7 +550,7 @@ export const F1_TEAMS: ITeam[] = [
   },
   {
     id: 'astonmartin',
-    sport: 'formula1',
+    sport: 'racing',
     name: 'Aston Martin Aramco Formula One Team',
     shortName: 'Aston Martin',
     logo: 'https://media.api-sports.io/formula-1/teams/17.png',
@@ -568,7 +568,7 @@ export const F1_TEAMS: ITeam[] = [
 export const F1_NEWS: INewsArticle[] = [
   {
     id: 'f1-news-1',
-    sport: 'formula1',
+    sport: 'racing',
     title: 'Monza Speed Trap: Norris Holds 1.4s Gap to Leclerc as McLaren Hunt Constructors Crown',
     summary: 'High-speed DRS battles at 354 km/h through the Temple of Speed as Papaya team executes flawless one-stop strategy.',
     content: 'The 2026 Italian Grand Prix has set the Autodromo Nazionale Monza ablaze. Lando Norris executed a masterclass in tyre conservation, keeping Scuderia Ferrari\'s Charles Leclerc at bay while setting a purple 1:21.432 lap. With Oscar Piastri defending P3, McLaren are on course to extend their World Constructors\' Championship lead.',
@@ -583,7 +583,7 @@ export const F1_NEWS: INewsArticle[] = [
   },
   {
     id: 'f1-news-2',
-    sport: 'formula1',
+    sport: 'racing',
     title: 'Ferrari Aerodynamic Floor Upgrade Delivers 0.3s Gain in High-Downforce Simulation',
     summary: 'Maranello engineers bring radical sculpted sidepods and revised front wing ahead of Singapore street circuit.',
     content: 'Scuderia Ferrari have unveiled their latest aerodynamic development package for the upcoming Marina Bay night race. Telemetry data indicates significant high-downforce gains that could put Charles Leclerc and Lewis Hamilton in pole contention under the Singapore lights.',
